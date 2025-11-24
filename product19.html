@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Toản Nguyễn Store</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ============ TEMPLATE PRODUCT PAGE (v1.0) ============ */
+      .breadcrumb {
+        padding: 15px 60px;
+        background: #fff;
+        font-size: 14px;
+      }
+      .breadcrumb a {
+        color: #0066cc;
+        text-decoration: none;
+      }
+      .breadcrumb a:hover {
+        text-decoration: underline;
+      }
+      .product-detail {
+        display: flex;
+        gap: 40px;
+        align-items: flex-start;
+        padding: 40px 60px;
+        background: #fafafa;
+        border-radius: 10px;
+      }
+      .product-images {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+      }
+      .product-images img {
+        width: 100%;
+        max-width: 420px;
+        border-radius: 8px;
+        transition: transform 0.3s ease;
+      }
+      .product-images img:hover {
+        transform: scale(1.05);
+      }
+      .product-info {
+        flex: 1;
+        background: #fff;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      .product-title {
+        font-size: 28px;
+        color: #111;
+        margin-bottom: 10px;
+        border-bottom: 2px solid #e63946;
+        padding-bottom: 8px;
+        width: fit-content;
+      }
+      .price {
+        color: #e63946;
+        font-size: 26px;
+        font-weight: 700;
+        margin: 10px 0;
+      }
+      .price del {
+        color: #777;
+        font-size: 16px;
+        margin-left: 8px;
+      }
+      .installment {
+        color: #0066cc;
+        font-size: 15px;
+        margin-bottom: 20px;
+      }
+      .add-to-cart {
+        background: #e63946;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 12px 24px;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .add-to-cart:hover {
+        background: #d00000;
+        transform: scale(1.05);
+      }
+      .section-box {
+        margin-top: 30px;
+        padding: 15px;
+        background: #f7f7f7;
+        border-radius: 8px;
+      }
+      .section-box h3 {
+        color: #111;
+        font-size: 20px;
+        margin-bottom: 10px;
+        border-left: 5px solid #e63946;
+        padding-left: 10px;
+      }
+      .section-box p {
+        font-size: 15px;
+        color: #333;
+        line-height: 1.6;
+        margin-bottom: 10px;
+      }
+      .section-box ul {
+        list-style: none;
+        padding-left: 0;
+      }
+      .section-box ul li {
+        font-size: 15px;
+        color: #333;
+        margin-bottom: 6px;
+      }
+      .section-box ul li strong {
+        width: 120px;
+        display: inline-block;
+        color: #111;
+      }
+      @media (max-width: 900px) {
+        .product-detail {
+          flex-direction: column;
+          padding: 20px;
+        }
+        .breadcrumb {
+          padding: 12px 20px;
+        }
+      }
+      /* ======================================================= */
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header">
+      <div class="logo"><a href="index.html">Toản Nguyễn Store</a></div>
+      <div class="nav-menu">
+        <div class="dropdown">
+          <a href="#" class="dropdown-button">Danh mục</a>
+          <div class="dropdown-content">
+            <a href="#">Giày Nam</a><a href="#">Giày Nữ</a
+            ><a href="#">Sneaker</a><a href="#">Chạy Bộ</a>
+            <a href="#">Jordan</a><a href="#">Adidas</a><a href="#">Nike</a
+            ><a href="#">Puma</a><a href="#">Bitis</a><a href="#">Converse</a>
+          </div>
+        </div>
+      </div>
+      <div class="search-bar">
+        <input type="text" placeholder="Tìm kiếm sản phẩm..." /><button
+          type="submit"
+        >
+          🔍
+        </button>
+      </div>
+      <div class="user-cart">
+        <a href="login.html" class="login-icon">Đăng nhập</a
+        ><a href="cart.html" class="cart-icon">Giỏ hàng</a>
+      </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="index.html">Trang chủ</a> /
+      <a id="brandLink" href="#">Nike</a> /
+      <span id="crumbName">Áo Nike sportswear White Fur HV4908-100</span>
+    </div>
+
+    <!-- Product Detail -->
+    <div class="product-detail">
+      <div class="product-images"><img id="productImage" src="" alt="" /></div>
+      <div class="product-info">
+        <h1 id="productTitle" class="product-title"></h1>
+        <p class="price">
+          <span id="productPrice"></span> <del id="productOldPrice"></del>
+        </p>
+        <p id="installment" class="installment"></p>
+        <button class="add-to-cart">🛒 Thêm vào giỏ hàng</button>
+
+        <div class="section-box">
+          <h3>Mô tả sản phẩm</h3>
+          <p id="productDesc"></p>
+        </div>
+        <div class="section-box">
+          <h3>Thông số kỹ thuật</h3>
+          <ul>
+            <li><strong>Thương hiệu:</strong> <span id="specBrand"></span></li>
+            <li><strong>Kiểu dáng:</strong> <span id="specStyle"></span></li>
+            <li><strong>Chất liệu:</strong> <span id="specMaterial"></span></li>
+            <li><strong>Màu sắc:</strong> <span id="specColor"></span></li>
+            <li><strong>Size:</strong> <span id="specSize"></span></li>
+            <li><strong>Bảo hành:</strong> <span id="specWarranty"></span></li>
+            <li><strong>Giới tính:</strong> <span id="specGender"></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>
+        toannguyen.id.vn Store © 2025 | Hotline: 097 3094666 | Email: nnt250206@gmail.com 
+      </p>
+      <div class="social-links">
+        <a href="https://facebook.com" target="_blank" class="social-icon"
+          >Facebook</a
+        >
+        <a href="https://instagram.com" target="_blank" class="social-icon"
+          >Instagram</a
+        >
+        <a href="https://zalo.me" target="_blank" class="social-icon">Zalo</a>
+      </div>
+    </div>
+
+    <!-- JS CONFIG + CART -->
+    <script>
+      const PRODUCT = {
+        id: 19,
+        name: "Áo Nike sportswear White Fur HV4908-100",
+        brand: "Nike",
+        price: 1509000,
+        oldPrice: 1090000,
+        image:
+          "https://sneakerdaily.vn/wp-content/uploads/2025/01/Ao-Nike-sportswear-White-Fur-HV4908-100-3.jpg",
+        installment: "Áo Nike Sportswear White Fur HV4908-100 là một mẫu áo khoác thể thao phong cách và hiện đại, được thiết kế để mang lại sự ấm áp và thoải mái trong những ngày lạnh.",
+        desc: "Áo Nike Sportswear White Fur HV4908-100 là một mẫu áo khoác thể thao phong cách và hiện đại, được thiết kế để mang lại sự ấm áp và thoải mái trong những ngày lạnh. ",
+        spec: {
+          style: "Khoác này có kiểu dáng hiện đại với đường cắt may tỉ mỉ, giúp tôn lên sự vừa vặn và ôm dáng. Phần cổ áo cao giúp bảo vệ cổ và giữ ấm, đồng thời phần tay áo và thân áo có thiết kế rộng rãi, tạo sự thoải mái cho người mặc.",
+          material: "Chất liệu lông vũ (Fur): Như tên gọi của sản phẩm, áo có chất liệu lông vũ (fur) mềm mịn, giúp giữ ấm rất tốt trong những ngày lạnh. Chất liệu này không chỉ mang lại sự ấm áp mà còn tạo cảm giác mềm mại, dễ chịu khi mặc.",
+          color: "Trắng",
+          size: "S – Xl",
+          warranty: "12 tháng",
+          gender: "Nam",
+        },
+      };
+      const $ = (id) => document.getElementById(id);
+      const formatVND = (n) => n.toLocaleString("vi-VN") + "đ";
+      $("productTitle").textContent = PRODUCT.name;
+      $("crumbName").textContent = PRODUCT.name;
+      $("brandLink").textContent = PRODUCT.brand;
+      $("brandLink").href = "#";
+      $("productImage").src = PRODUCT.image;
+      $("productImage").alt = PRODUCT.name;
+      $("productPrice").textContent = formatVND(PRODUCT.price);
+      $("productOldPrice").textContent = formatVND(PRODUCT.oldPrice);
+      $("installment").textContent = PRODUCT.installment;
+      $("productDesc").textContent = PRODUCT.desc;
+      $("specBrand").textContent = PRODUCT.brand;
+      $("specStyle").textContent = PRODUCT.spec.style;
+      $("specMaterial").textContent = PRODUCT.spec.material;
+      $("specColor").textContent = PRODUCT.spec.color;
+      $("specSize").textContent = PRODUCT.spec.size;
+      $("specWarranty").textContent = PRODUCT.spec.warranty;
+      $("specGender").textContent = PRODUCT.spec.gender;
+
+      document.querySelector(".add-to-cart").addEventListener("click", () => {
+        const user = localStorage.getItem("userLogin");
+        if (!user) {
+          alert("⚠️ Bạn chưa đăng nhập. Hãy đăng nhập để lưu giỏ hàng!");
+          return;
+        }
+        const cartKey = `cart_${user}`;
+        const cart = JSON.parse(localStorage.getItem(cartKey) || "[]");
+        if (cart.find((i) => i.id === PRODUCT.id)) {
+          alert("✅ Sản phẩm này đã có trong giỏ hàng!");
+          return;
+        }
+        cart.push({
+          id: PRODUCT.id,
+          name: PRODUCT.name,
+          price: PRODUCT.price,
+          image: PRODUCT.image,
+        });
+        localStorage.setItem(cartKey, JSON.stringify(cart));
+        alert("🛒 Đã thêm vào giỏ hàng!");
+      });
+    </script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const user = JSON.parse(localStorage.getItem("currentUser") || "null");
+
+  // Nếu chưa đăng nhập
+  if (!user) {
+    document.querySelector(".add-to-cart").addEventListener("click", () => {
+      alert("⚠️ Bạn cần đăng nhập trước!");
+      window.location.href = "login.html";
+    });
+    return;
+  }
+
+  const key = "cart_" + user.username;
+
+  document.querySelector(".add-to-cart").addEventListener("click", () => {
+
+    const product = {
+      name: document.getElementById("productTitle").innerText,
+      price: Number(
+        document.getElementById("productPrice").innerText.replace(/\D/g, "")
+      ),
+      image: document.getElementById("productImage").src,
+    };
+
+    let cart = JSON.parse(localStorage.getItem(key) || "[]");
+    cart.push(product);
+
+    localStorage.setItem(key, JSON.stringify(cart));
+
+    alert("🛒 Đã thêm sản phẩm vào giỏ hàng!");
+  });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const user = JSON.parse(localStorage.getItem("currentUser") || "null");
+
+  if (!user) {
+    const btn = document.querySelector(".add-to-cart");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        alert("⚠️ Bạn cần đăng nhập trước!");
+        window.location.href = "login.html";
+      });
+    }
+    return;
+  }
+
+  const key = "cart_" + user.username;
+
+  const btn = document.querySelector(".add-to-cart");
+  if (!btn) return;
+
+  btn.addEventListener("click", () => {
+    const product = {
+      name: document.getElementById("productTitle").innerText,
+      price: Number(
+        document.getElementById("productPrice").innerText.replace(/\D/g, "")
+      ),
+      image: document.getElementById("productImage").src,
+      quantity: 1
+    };
+
+    let cart = JSON.parse(localStorage.getItem(key) || "[]");
+
+    const exist = cart.find(p => p.name === product.name);
+    if (exist) {
+      exist.quantity++;
+    } else {
+      cart.push(product);
+    }
+
+    localStorage.setItem(key, JSON.stringify(cart));
+
+    alert("🛒 Đã thêm vào giỏ hàng!");
+  });
+});
+</script>
+
+  </body>
+  <script src="main.js"></script>
+</html>
